@@ -48,6 +48,22 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.kusto_cluster_managed_private_endpoints : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.kusto_cluster_managed_private_endpoints : (
+        (can(regex("^[a-z][a-z0-9\\-]+$", v.cluster_name))) && (length(v.cluster_name) >= 4 && length(v.cluster_name) <= 22)
+      )
+    ])
+    error_message = "all of: must begin with a letter and may only contain alphanumeric characters; must be between 4 and 22 characters"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.kusto_cluster_managed_private_endpoints : (
         length(v.name) > 0
       )
     ])
@@ -77,6 +93,6 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
