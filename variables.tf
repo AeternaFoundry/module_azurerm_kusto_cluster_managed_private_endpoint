@@ -10,6 +10,11 @@ Required:
 Optional:
     - private_link_resource_region
     - request_message
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -20,6 +25,12 @@ EOT
     resource_group_name          = string
     private_link_resource_region = optional(string)
     request_message              = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
